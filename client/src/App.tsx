@@ -244,52 +244,53 @@ export function App() {
         </div>
       </main>
 
-      {isModalOpen && (
+            {isModalOpen && (
         <div className="fixed inset-0 bg-slate-900/40 flex items-center justify-center p-4 z-50">
-          <div className="bg-white rounded-xl border border-[#E2E8F0] max-w-md w-full p-6 shadow-xl">
-            <h3 className="text-lg font-bold mb-4">Lisää uusi resurssi</h3>
+          <div className="bg-white text-slate-900 rounded-xl border border-[#E2E8F0] max-w-md w-full p-6 shadow-xl">
+            <h3 className="text-lg font-bold text-slate-900 mb-4">Lisää uusi resurssi</h3>
             <form onSubmit={handleSaveAsset} className="space-y-4 text-sm">
               <div>
-                <label className="block font-medium mb-1">Tunnus / ID *</label>
+                <label className="block font-medium text-slate-700 mb-1">Tunnus / ID *</label>
                 <input
                   required
                   placeholder="esim. AVAIN-02"
                   value={formData.id}
                   onChange={(e) => setFormData({ ...formData, id: e.target.value })}
-                  className="w-full px-3 py-2 border border-[#CBD5E1] rounded-lg"
+                  className="w-full px-3 py-2 bg-white text-slate-900 border border-[#CBD5E1] rounded-lg focus:outline-none focus:border-[#0284C7]"
                 />
               </div>
               <div>
-                <label className="block font-medium mb-1">Laitteen nimi *</label>
+                <label className="block font-medium text-slate-700 mb-1">Laitteen tai välineen nimi *</label>
                 <input
                   required
                   maxLength={100}
-                  placeholder="esim. Pääoven yleisavain"
+                  placeholder="esim. Pääoven yleisavain tai Akkuporakone"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full px-3 py-2 border border-[#CBD5E1] rounded-lg"
+                  className="w-full px-3 py-2 bg-white text-slate-900 border border-[#CBD5E1] rounded-lg focus:outline-none focus:border-[#0284C7]"
                 />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-medium mb-1">Laitetyyppi *</label>
+                  <label className="block font-medium text-slate-700 mb-1">Tyyppi *</label>
                   <select
                     value={formData.deviceType}
                     onChange={(e) => setFormData({ ...formData, deviceType: e.target.value })}
-                    className="w-full px-3 py-2 border border-[#CBD5E1] rounded-lg"
+                    className="w-full px-3 py-2 bg-white text-slate-900 border border-[#CBD5E1] rounded-lg focus:outline-none focus:border-[#0284C7]"
                   >
                     <option value="Avain">Avain</option>
+                    <option value="Työkalu">Työkalu</option>
                     <option value="Tabletti">Tabletti</option>
                     <option value="Kulkukortti">Kulkukortti</option>
                     <option value="Kannettava">Kannettava</option>
                   </select>
                 </div>
                 <div>
-                  <label className="block font-medium mb-1">Tila *</label>
+                  <label className="block font-medium text-slate-700 mb-1">Tila *</label>
                   <select
                     value={formData.status}
                     onChange={(e) => setFormData({ ...formData, status: e.target.value })}
-                    className="w-full px-3 py-2 border border-[#CBD5E1] rounded-lg"
+                    className="w-full px-3 py-2 bg-white text-slate-900 border border-[#CBD5E1] rounded-lg focus:outline-none focus:border-[#0284C7]"
                   >
                     <option value="Vapaa">Vapaa</option>
                     <option value="Lainassa">Lainassa</option>
@@ -298,28 +299,28 @@ export function App() {
                 </div>
               </div>
               <div>
-                <label className="block font-medium mb-1">Lainaaja (valinnainen)</label>
+                <label className="block font-medium text-slate-700 mb-1">Lainaaja / Haltija (valinnainen)</label>
                 <input
                   placeholder="esim. Matti Meikäläinen"
                   value={formData.borrowedBy}
                   onChange={(e) => setFormData({ ...formData, borrowedBy: e.target.value })}
-                  className="w-full px-3 py-2 border border-[#CBD5E1] rounded-lg"
+                  className="w-full px-3 py-2 bg-white text-slate-900 border border-[#CBD5E1] rounded-lg focus:outline-none focus:border-[#0284C7]"
                 />
               </div>
               <div>
-                <label className="block font-medium mb-1">Palautusmääräaika (valinnainen)</label>
+                <label className="block font-medium text-slate-700 mb-1">Palautusmääräaika (valinnainen)</label>
                 <input
                   type="datetime-local"
                   value={formData.returnDeadline}
                   onChange={(e) => setFormData({ ...formData, returnDeadline: e.target.value })}
-                  className="w-full px-3 py-2 border border-[#CBD5E1] rounded-lg"
+                  className="w-full px-3 py-2 bg-white text-slate-900 border border-[#CBD5E1] rounded-lg focus:outline-none focus:border-[#0284C7]"
                 />
               </div>
               <div className="flex justify-end gap-2 pt-2">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 border border-[#CBD5E1] rounded-lg hover:bg-slate-50 cursor-pointer"
+                  className="px-4 py-2 bg-white text-slate-700 border border-[#CBD5E1] rounded-lg hover:bg-slate-50 cursor-pointer"
                 >
                   Peruuta
                 </button>
@@ -339,3 +340,4 @@ export function App() {
 }
 
 export default App;
+
