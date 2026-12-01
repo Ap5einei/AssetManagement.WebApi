@@ -22,7 +22,7 @@ A production-ready, enterprise-grade C# / .NET Web API built for modern Asset an
 * **Database Moat:** Microsoft SQL Server (MSSQL 2022)
 * **ORM:** Entity Framework Core (EF Core) with SQL Server Provider
 * **DevOps:** Docker & Docker Compose (WSL2 Backend)
-* **Documentation:** Swagger UI (OpenAPI)
+* **Documentation:** Typescript + React
 
 ---
 
