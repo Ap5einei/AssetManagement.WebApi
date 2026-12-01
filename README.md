@@ -26,6 +26,10 @@ A production-ready, enterprise-grade C# / .NET Web API built for modern Asset an
 
 ---
 
+
+<img width="1683" height="971" alt="Näyttökuva 2026-11-29 185131" src="https://github.com/user-attachments/assets/9f9b5ddd-5fe1-4eb9-943a-b1bb438128f8" />
+
+
 ## 💻 Getting Started (Local Development)
 
 Follow these steps to spin up the entire environment with isolated configurations on any local machine:
