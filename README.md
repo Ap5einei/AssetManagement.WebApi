@@ -92,3 +92,4 @@ This repository enforces strict industry-standard coding conventions:
 * **Dependency Injection (DI):** Services and repositories are registered natively and resolved via interfaces (`IAssetRepository`) to adhere to SOLID principles.
 * **Naming Conventions:** Strictly adheres to formal Microsoft C# Coding Guidelines (e.g., PascalCase for methods, camelCase with underscore prefixes `_` for private read-only infrastructure variables).
 * **Model Validation:** Implements strict Data Annotations and ModelState filters to ensure input data sanitization before it reaches the persistence layer.
+* [![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/ap5einei/assetmanagement.webapi?utm_source=readme&utm_medium=badge)
