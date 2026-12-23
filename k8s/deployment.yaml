@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asset-management-api
+  labels:
+    app: asset-management
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: asset-management
+  template:
+    metadata:
+      labels:
+        app: asset-management
+    spec:
+      containers:
+      - name: webapi
+        image: asset-management-api:latest
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 8080
+        env:
+        - name: ASPNETCORE_ENVIRONMENT
+          value: "Development"
+        - name: ConnectionStrings__DefaultConnection
+          valueFrom:
+            secretKeyRef:
+              name: db-secret
+              key: connection-string
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asset-management-service
+spec:
+  type: LoadBalancer
+  selector:
+    app: asset-management
+  ports:
+    - protocol: TCP
+      port: 8080
+      targetPort: 8080
